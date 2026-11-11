@@ -59,6 +59,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  *   <li>{@link org.eclipse.cbi.p2repo.aggregator.impl.ValidationSetImpl#getContributions <em>Contributions</em>}</li>
  *   <li>{@link org.eclipse.cbi.p2repo.aggregator.impl.ValidationSetImpl#getValidationRepositories <em>Validation Repositories</em>}</li>
  *   <li>{@link org.eclipse.cbi.p2repo.aggregator.impl.ValidationSetImpl#getExtends <em>Extends</em>}</li>
+ *   <li>{@link org.eclipse.cbi.p2repo.aggregator.impl.ValidationSetImpl#getExclusionRepositories <em>Exclusion Repositories</em>}</li>
  * </ul>
  *
  * @generated
@@ -224,6 +225,17 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 	protected EList<ValidationSet> extends_;
 
 	/**
+	 * The cached value of the '{@link #getExclusionRepositories() <em>Exclusion Repositories</em>}' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getExclusionRepositories()
+	 * @since 1.1
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<MetadataRepositoryReference> exclusionRepositories;
+
+	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -246,6 +258,17 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 
 	private void addValidationRepositories(EList<MetadataRepositoryReference> receiver) {
 		for (MetadataRepositoryReference repo : getValidationRepositories()) {
+			if (repo.isEnabled())
+				receiver.add(repo);
+		}
+		if (extends_ != null)
+			for (ValidationSet ex : extends_)
+				if (ex.isEnabled())
+					((ValidationSetImpl) ex).addValidationRepositories(receiver);
+	}
+
+	private void addExclusionRepositories(EList<MetadataRepositoryReference> receiver) {
+		for (MetadataRepositoryReference repo : getExclusionRepositories()) {
 			if (repo.isEnabled())
 				receiver.add(repo);
 		}
@@ -386,6 +409,8 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 				return getValidationRepositories();
 			case AggregatorPackage.VALIDATION_SET__EXTENDS:
 				return getExtends();
+			case AggregatorPackage.VALIDATION_SET__EXCLUSION_REPOSITORIES:
+				return getExclusionRepositories();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -402,6 +427,8 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 				return ((InternalEList<?>) getContributions()).basicRemove(otherEnd, msgs);
 			case AggregatorPackage.VALIDATION_SET__VALIDATION_REPOSITORIES:
 				return ((InternalEList<?>) getValidationRepositories()).basicRemove(otherEnd, msgs);
+			case AggregatorPackage.VALIDATION_SET__EXCLUSION_REPOSITORIES:
+				return ((InternalEList<?>) getExclusionRepositories()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -440,6 +467,8 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 				return validationRepositories != null && !validationRepositories.isEmpty();
 			case AggregatorPackage.VALIDATION_SET__EXTENDS:
 				return extends_ != null && !extends_.isEmpty();
+			case AggregatorPackage.VALIDATION_SET__EXCLUSION_REPOSITORIES:
+				return exclusionRepositories != null && !exclusionRepositories.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}
@@ -485,6 +514,10 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 			case AggregatorPackage.VALIDATION_SET__EXTENDS:
 				getExtends().clear();
 				getExtends().addAll((Collection<? extends ValidationSet>) newValue);
+				return;
+			case AggregatorPackage.VALIDATION_SET__EXCLUSION_REPOSITORIES:
+				getExclusionRepositories().clear();
+				getExclusionRepositories().addAll((Collection<? extends MetadataRepositoryReference>) newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -535,6 +568,9 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 			case AggregatorPackage.VALIDATION_SET__EXTENDS:
 				getExtends().clear();
 				return;
+			case AggregatorPackage.VALIDATION_SET__EXCLUSION_REPOSITORIES:
+				getExclusionRepositories().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -568,6 +604,21 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 			return getDeclaredValidationRepositories();
 		EList<MetadataRepositoryReference> all = new UniqueEList.FastCompare<>();
 		addValidationRepositories(all);
+		return all;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @since 1.1
+	 * @generated NOT
+	 */
+	@Override
+	public EList<MetadataRepositoryReference> getAllExclusionRepositories() {
+		if (extends_ == null || extends_.isEmpty())
+			return getDeclaredExclusionRepositories();
+		EList<MetadataRepositoryReference> all = new UniqueEList.FastCompare<>();
+		addExclusionRepositories(all);
 		return all;
 	}
 
@@ -608,6 +659,17 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
+	 * @since 1.1
+	 * @generated NOT
+	 */
+	@Override
+	public EList<MetadataRepositoryReference> getDeclaredExclusionRepositories() {
+		return GeneralUtils.getEnabled(getExclusionRepositories());
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
 	 * @generated
 	 */
 	@Override
@@ -640,6 +702,21 @@ public class ValidationSetImpl extends MinimalEObjectImpl.Container implements V
 					AggregatorPackage.VALIDATION_SET__EXTENDS);
 		}
 		return extends_;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @since 1.1
+	 * @generated
+	 */
+	@Override
+	public EList<MetadataRepositoryReference> getExclusionRepositories() {
+		if (exclusionRepositories == null) {
+			exclusionRepositories = new EObjectContainmentEList.Resolving<>(
+					MetadataRepositoryReference.class, this, AggregatorPackage.VALIDATION_SET__EXCLUSION_REPOSITORIES);
+		}
+		return exclusionRepositories;
 	}
 
 	/**

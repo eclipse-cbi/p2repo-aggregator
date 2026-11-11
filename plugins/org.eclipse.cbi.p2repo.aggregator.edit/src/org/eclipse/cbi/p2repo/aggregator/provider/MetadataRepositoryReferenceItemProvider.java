@@ -200,8 +200,13 @@ public class MetadataRepositoryReferenceItemProvider extends AggregatorItemProvi
 	 */
 	@Override
 	public Object getImage(Object object) {
-		return overlayImage(object, getResourceLocator().getImage("full/obj16/MetadataRepositoryReference"
-				+ (((MetadataRepositoryReference) object).isBranchEnabled() ? "" : "Disabled")));
+		var metadataRepositoryReference = (MetadataRepositoryReference) object;
+		return overlayImage(object, getResourceLocator()
+				.getImage("full/obj16/MetadataRepositoryReference" + (((EObject) metadataRepositoryReference)
+						.eContainingFeature() == AggregatorPackage.Literals.VALIDATION_SET__EXCLUSION_REPOSITORIES
+								? "Exclusion"
+								: "")
+						+ (metadataRepositoryReference.isBranchEnabled() ? "" : "Disabled")));
 
 	}
 
@@ -256,6 +261,8 @@ public class MetadataRepositoryReferenceItemProvider extends AggregatorItemProvi
 		if (repoRef.isBranchEnabled())
 			mdr = (MetadataRepositoryImpl) repoRef.getMetadataRepository(false);
 		StringBuilder bld = new StringBuilder();
+		bld.append(getFeatureText(((EObject) repoRef).eContainmentFeature()));
+		bld.append(" : ");
 		bld.append(getString(getTypeName()));
 		bld.append(" : ");
 		if (mdr != null && !((EObject) mdr).eIsProxy()) {

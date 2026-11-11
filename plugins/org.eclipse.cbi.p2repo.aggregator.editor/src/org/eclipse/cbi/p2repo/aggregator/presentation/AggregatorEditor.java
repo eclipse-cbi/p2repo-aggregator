@@ -1148,7 +1148,7 @@ public class AggregatorEditor extends MultiPageEditorPart implements IEditingDom
 	 * This is the method used by the framework to install your own controls.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @generated
+	 * @generated NOT
 	 */
 	public void createPagesGen() {
 		// Creates the model from the editor input

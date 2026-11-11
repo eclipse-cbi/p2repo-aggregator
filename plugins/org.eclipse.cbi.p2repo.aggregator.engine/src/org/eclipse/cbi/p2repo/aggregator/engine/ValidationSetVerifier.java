@@ -724,6 +724,11 @@ public class ValidationSetVerifier extends BuilderPhase {
 				validationOnlyIUs.addAll(validationRepo.getMetadataRepository().getInstallableUnits());
 			}
 
+			Set<IInstallableUnit> exclusionIUs = new HashSet<IInstallableUnit>();
+			for (MetadataRepositoryReference exclusionRepo : validationSet.getAllExclusionRepositories()) {
+				exclusionIUs.addAll(exclusionRepo.getMetadataRepository().getInstallableUnits());
+			}
+
 			IMetadataRepository sourceRepo = mdrMgr.loadRepository(repoLocation, subMon.newChild(1));
 			if (sourceRepo instanceof UpdateSiteMetadataRepository && !aggregation.isAllowLegacySites())
 				throw ExceptionUtils.fromMessage(
@@ -933,6 +938,8 @@ public class ValidationSetVerifier extends BuilderPhase {
 			if (exception != null) {
 				throw exception;
 			}
+
+			unitsToAggregate.removeAll(exclusionIUs);
 
 			if (aggregation.isIncludeSources()) {
 				String excludedSourceIUPatternLiteral = aggregation.getExcludedSourceIUPattern();

@@ -337,10 +337,13 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Aggregator.ecore#//ValidationSet/contributions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Aggregator.ecore#//ValidationSet/validationRepositories"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Aggregator.ecore#//ValidationSet/extends"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Aggregator.ecore#//ValidationSet/exclusionRepositories"/>
       <genOperations ecoreOperation="Aggregator.ecore#//ValidationSet/getAllValidationRepositories"/>
+      <genOperations ecoreOperation="Aggregator.ecore#//ValidationSet/getAllExclusionRepositories"/>
       <genOperations ecoreOperation="Aggregator.ecore#//ValidationSet/getAllContributions"/>
       <genOperations ecoreOperation="Aggregator.ecore#//ValidationSet/getDeclaredContributions"/>
       <genOperations ecoreOperation="Aggregator.ecore#//ValidationSet/getDeclaredValidationRepositories"/>
+      <genOperations ecoreOperation="Aggregator.ecore#//ValidationSet/getDeclaredExclusionRepositories"/>
       <genOperations ecoreOperation="Aggregator.ecore#//ValidationSet/isExtensionOf">
         <genParameters ecoreParameter="Aggregator.ecore#//ValidationSet/isExtensionOf/validationSet"/>
       </genOperations>

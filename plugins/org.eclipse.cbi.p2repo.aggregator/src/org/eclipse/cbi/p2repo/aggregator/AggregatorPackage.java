@@ -318,6 +318,15 @@ public interface AggregatorPackage extends EPackage {
 		EReference VALIDATION_SET__EXTENDS = eINSTANCE.getValidationSet_Extends();
 
 		/**
+		 * The meta object literal for the '<em><b>Exclusion Repositories</b></em>' containment reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @since 1.1
+		 * @generated
+		 */
+		EReference VALIDATION_SET__EXCLUSION_REPOSITORIES = eINSTANCE.getValidationSet_ExclusionRepositories();
+
+		/**
 		 * The meta object literal for the '{@link org.eclipse.cbi.p2repo.aggregator.impl.MappedRepositoryImpl <em>Mapped Repository</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -4178,13 +4187,23 @@ public interface AggregatorPackage extends EPackage {
 	int VALIDATION_SET__EXTENDS = ENABLED_STATUS_PROVIDER_FEATURE_COUNT + 10;
 
 	/**
+	 * The feature id for the '<em><b>Exclusion Repositories</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @since 1.1
+	 * @generated
+	 * @ordered
+	 */
+	int VALIDATION_SET__EXCLUSION_REPOSITORIES = ENABLED_STATUS_PROVIDER_FEATURE_COUNT + 11;
+
+	/**
 	 * The number of structural features of the '<em>Validation Set</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int VALIDATION_SET_FEATURE_COUNT = ENABLED_STATUS_PROVIDER_FEATURE_COUNT + 11;
+	int VALIDATION_SET_FEATURE_COUNT = ENABLED_STATUS_PROVIDER_FEATURE_COUNT + 12;
 
 	/**
 	 * The feature id for the '<em><b>Status</b></em>' reference.
@@ -5950,6 +5969,18 @@ public interface AggregatorPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getValidationSet_Extends();
+
+	/**
+	 * Returns the meta object for the containment reference list '{@link org.eclipse.cbi.p2repo.aggregator.ValidationSet#getExclusionRepositories <em>Exclusion Repositories</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference list '<em>Exclusion Repositories</em>'.
+	 * @see org.eclipse.cbi.p2repo.aggregator.ValidationSet#getExclusionRepositories()
+	 * @see #getValidationSet()
+	 * @since 1.1
+	 * @generated
+	 */
+	EReference getValidationSet_ExclusionRepositories();
 
 	/**
 	 * Returns the meta object for the attribute '{@link org.eclipse.cbi.p2repo.aggregator.ValidationSet#isExtension <em>Extension</em>}'.

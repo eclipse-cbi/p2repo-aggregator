@@ -27,6 +27,7 @@ import org.eclipse.emf.common.util.EList;
  *   <li>{@link org.eclipse.cbi.p2repo.aggregator.ValidationSet#getContributions <em>Contributions</em>}</li>
  *   <li>{@link org.eclipse.cbi.p2repo.aggregator.ValidationSet#getValidationRepositories <em>Validation Repositories</em>}</li>
  *   <li>{@link org.eclipse.cbi.p2repo.aggregator.ValidationSet#getExtends <em>Extends</em>}</li>
+ *   <li>{@link org.eclipse.cbi.p2repo.aggregator.ValidationSet#getExclusionRepositories <em>Exclusion Repositories</em>}</li>
  * </ul>
  *
  * @see org.eclipse.cbi.p2repo.aggregator.AggregatorPackage#getValidationSet()
@@ -50,6 +51,18 @@ public interface ValidationSet
 	 * @generated
 	 */
 	EList<MetadataRepositoryReference> getAllValidationRepositories();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * Returns all the enabled exclusion repositories including those from extensions.
+	 * @since 1.1
+	 * <!-- end-model-doc -->
+	 * @model kind="operation"
+	 * @generated
+	 */
+	EList<MetadataRepositoryReference> getAllExclusionRepositories();
 
 	/**
 	 * Returns the value of the '<em><b>Contributions</b></em>' containment reference list.
@@ -80,6 +93,18 @@ public interface ValidationSet
 	EList<MetadataRepositoryReference> getDeclaredValidationRepositories();
 
 	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * Returns all the enabled exclusion repositories.
+	 * @since 1.1
+	 * <!-- end-model-doc -->
+	 * @model kind="operation"
+	 * @generated
+	 */
+	EList<MetadataRepositoryReference> getDeclaredExclusionRepositories();
+
+	/**
 	 * Returns the value of the '<em><b>Extends</b></em>' reference list.
 	 * The list contents are of type {@link org.eclipse.cbi.p2repo.aggregator.ValidationSet}.
 	 * <!-- begin-user-doc -->
@@ -90,6 +115,22 @@ public interface ValidationSet
 	 * @generated
 	 */
 	EList<ValidationSet> getExtends();
+
+	/**
+	 * Returns the value of the '<em><b>Exclusion Repositories</b></em>' containment reference list.
+	 * The list contents are of type {@link org.eclipse.cbi.p2repo.aggregator.MetadataRepositoryReference}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * The units of exclusion repositories will be excluded from the aggregation.
+	 * @since 1.1
+	 * <!-- end-model-doc -->
+	 * @return the value of the '<em>Exclusion Repositories</em>' containment reference list.
+	 * @see org.eclipse.cbi.p2repo.aggregator.AggregatorPackage#getValidationSet_ExclusionRepositories()
+	 * @model containment="true" resolveProxies="true"
+	 * @generated
+	 */
+	EList<MetadataRepositoryReference> getExclusionRepositories();
 
 	/**
 	 * Returns the value of the '<em><b>Label</b></em>' attribute.

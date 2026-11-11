@@ -370,9 +370,19 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ValidationSet" eSuperTypes="#//EnabledStatusProvider #//DescriptionProvider #//StatusProvider #//InfosProvider #//IdentificationProvider">
     <eOperations name="getAllValidationRepositories" upperBound="-1" eType="#//MetadataRepositoryReference"/>
+    <eOperations name="getAllExclusionRepositories" upperBound="-1" eType="#//MetadataRepositoryReference">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="Returns all the enabled exclusion repositories including those from extensions.&#xA;@since 1.1"/>
+      </eAnnotations>
+    </eOperations>
     <eOperations name="getAllContributions" upperBound="-1" eType="#//Contribution"/>
     <eOperations name="getDeclaredContributions" upperBound="-1" eType="#//Contribution"/>
     <eOperations name="getDeclaredValidationRepositories" upperBound="-1" eType="#//MetadataRepositoryReference"/>
+    <eOperations name="getDeclaredExclusionRepositories" upperBound="-1" eType="#//MetadataRepositoryReference">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="Returns all the enabled exclusion repositories.&#xA;@since 1.1"/>
+      </eAnnotations>
+    </eOperations>
     <eOperations name="isExtensionOf" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
       <eParameters name="validationSet" eType="#//ValidationSet"/>
     </eOperations>
@@ -389,6 +399,12 @@
         upperBound="-1" eType="#//MetadataRepositoryReference" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="extends" upperBound="-1"
         eType="#//ValidationSet"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="exclusionRepositories"
+        upperBound="-1" eType="#//MetadataRepositoryReference" containment="true">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="The units of exclusion repositories will be excluded from the aggregation.&#xA;@since 1.1"/>
+      </eAnnotations>
+    </eStructuralFeatures>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ValidConfigurationsRule" eSuperTypes="#//MapRule">
     <eStructuralFeatures xsi:type="ecore:EReference" name="validConfigurations" upperBound="-1"

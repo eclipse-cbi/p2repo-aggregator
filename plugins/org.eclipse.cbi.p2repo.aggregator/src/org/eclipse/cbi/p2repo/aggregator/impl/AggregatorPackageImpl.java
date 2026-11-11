@@ -642,6 +642,7 @@ public class AggregatorPackageImpl extends EPackageImpl implements AggregatorPac
 		createEReference(validationSetEClass, VALIDATION_SET__CONTRIBUTIONS);
 		createEReference(validationSetEClass, VALIDATION_SET__VALIDATION_REPOSITORIES);
 		createEReference(validationSetEClass, VALIDATION_SET__EXTENDS);
+		createEReference(validationSetEClass, VALIDATION_SET__EXCLUSION_REPOSITORIES);
 
 		validConfigurationsRuleEClass = createEClass(VALID_CONFIGURATIONS_RULE);
 		createEReference(validConfigurationsRuleEClass, VALID_CONFIGURATIONS_RULE__VALID_CONFIGURATIONS);
@@ -2107,6 +2108,17 @@ public class AggregatorPackageImpl extends EPackageImpl implements AggregatorPac
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
+	 * @since 1.1
+	 * @generated
+	 */
+	@Override
+	public EReference getValidationSet_ExclusionRepositories() {
+		return (EReference) validationSetEClass.getEStructuralFeatures().get(6);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
 	 * @generated
 	 */
 	@Override
@@ -2768,8 +2780,14 @@ public class AggregatorPackageImpl extends EPackageImpl implements AggregatorPac
 		initEReference(getValidationSet_Extends(), this.getValidationSet(), null, "extends", null, 0, -1,
 				ValidationSet.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES,
 				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getValidationSet_ExclusionRepositories(), this.getMetadataRepositoryReference(), null,
+				"exclusionRepositories", null, 0, -1, ValidationSet.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE,
+				IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		addEOperation(validationSetEClass, this.getMetadataRepositoryReference(), "getAllValidationRepositories", 0, -1,
+				IS_UNIQUE, IS_ORDERED);
+
+		addEOperation(validationSetEClass, this.getMetadataRepositoryReference(), "getAllExclusionRepositories", 0, -1,
 				IS_UNIQUE, IS_ORDERED);
 
 		addEOperation(validationSetEClass, this.getContribution(), "getAllContributions", 0, -1, IS_UNIQUE, IS_ORDERED);
@@ -2779,6 +2797,9 @@ public class AggregatorPackageImpl extends EPackageImpl implements AggregatorPac
 
 		addEOperation(validationSetEClass, this.getMetadataRepositoryReference(), "getDeclaredValidationRepositories",
 				0, -1, IS_UNIQUE, IS_ORDERED);
+
+		addEOperation(validationSetEClass, this.getMetadataRepositoryReference(), "getDeclaredExclusionRepositories", 0,
+				-1, IS_UNIQUE, IS_ORDERED);
 
 		op = addEOperation(validationSetEClass, ecorePackage.getEBoolean(), "isExtensionOf", 0, 1, IS_UNIQUE,
 				IS_ORDERED);

@@ -926,6 +926,7 @@ public class AggregatorActionBarContributor extends EditingDomainActionBarContri
 
 	private final IAction findIUAction = new Action(
 			AggregatorEditorPlugin.INSTANCE.getString("_UI_FindIUDialog_action")) {
+		@Override
 		public void run() {
 			FindIUDialog dialog = new FindIUDialog(PlatformUI.getWorkbench().getActiveWorkbenchWindow());
 			dialog.open();

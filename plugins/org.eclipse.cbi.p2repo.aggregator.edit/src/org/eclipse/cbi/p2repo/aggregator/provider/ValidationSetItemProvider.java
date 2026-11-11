@@ -32,6 +32,7 @@ import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.util.ResourceLocator;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EStructuralFeature;
+import org.eclipse.emf.edit.command.CommandParameter;
 import org.eclipse.emf.edit.domain.EditingDomain;
 import org.eclipse.emf.edit.provider.ComposeableAdapterFactory;
 import org.eclipse.emf.edit.provider.IEditingDomainItemProvider;
@@ -143,6 +144,20 @@ public class ValidationSetItemProvider extends AggregatorItemProviderAdapter
 						ItemPropertyDescriptor.GENERIC_VALUE_IMAGE, null, null));
 	}
 
+	@Override
+	protected void collectNewChildDescriptors(Collection<Object> newChildDescriptors, Object object) {
+		collectNewChildDescriptorsGen(newChildDescriptors, object);
+		newChildDescriptors.removeIf(descriptor -> {
+			if (descriptor instanceof CommandParameter commandParameter) {
+				var value = commandParameter.getEValue();
+				if (value != null && value.eClass() == AggregatorPackage.Literals.MAPPED_REPOSITORY) {
+					return true;
+				}
+			}
+			return false;
+		});
+	}
+
 	/**
 	 * This adds {@link org.eclipse.emf.edit.command.CommandParameter}s describing the children
 	 * that can be created under this object.
@@ -150,8 +165,7 @@ public class ValidationSetItemProvider extends AggregatorItemProviderAdapter
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	@Override
-	protected void collectNewChildDescriptors(Collection<Object> newChildDescriptors, Object object) {
+	protected void collectNewChildDescriptorsGen(Collection<Object> newChildDescriptors, Object object) {
 		super.collectNewChildDescriptors(newChildDescriptors, object);
 
 		newChildDescriptors.add(createChildParameter(AggregatorPackage.Literals.VALIDATION_SET__CONTRIBUTIONS,
@@ -162,12 +176,40 @@ public class ValidationSetItemProvider extends AggregatorItemProviderAdapter
 
 		newChildDescriptors.add(createChildParameter(AggregatorPackage.Literals.VALIDATION_SET__VALIDATION_REPOSITORIES,
 				AggregatorFactory.eINSTANCE.createMappedRepository()));
+
+		newChildDescriptors.add(createChildParameter(AggregatorPackage.Literals.VALIDATION_SET__EXCLUSION_REPOSITORIES,
+				AggregatorFactory.eINSTANCE.createMetadataRepositoryReference()));
+
+		newChildDescriptors.add(createChildParameter(AggregatorPackage.Literals.VALIDATION_SET__EXCLUSION_REPOSITORIES,
+				AggregatorFactory.eINSTANCE.createMappedRepository()));
+	}
+
+	/**
+	 * This returns the label text for {@link org.eclipse.emf.edit.command.CreateChildCommand}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public String getCreateChildText(Object owner, Object feature, Object child, Collection<?> selection) {
+		Object childFeature = feature;
+		Object childObject = child;
+
+		boolean qualify = childFeature == AggregatorPackage.Literals.VALIDATION_SET__VALIDATION_REPOSITORIES
+				|| childFeature == AggregatorPackage.Literals.VALIDATION_SET__EXCLUSION_REPOSITORIES;
+
+		if (qualify) {
+			return getString("_UI_CreateChild_text2",
+					new Object[] { getTypeText(childObject), getFeatureText(childFeature), getTypeText(owner) });
+		}
+		return super.getCreateChildText(owner, feature, child, selection);
 	}
 
 	@Override
 	protected Command createAddCommand(EditingDomain domain, EObject owner, EStructuralFeature feature,
 			Collection<?> collection, int index) {
-		if (feature == AggregatorPackage.Literals.VALIDATION_SET__VALIDATION_REPOSITORIES) {
+		if (feature == AggregatorPackage.Literals.VALIDATION_SET__VALIDATION_REPOSITORIES
+				|| feature == AggregatorPackage.Literals.VALIDATION_SET__EXCLUSION_REPOSITORIES) {
 			// disable drag & drop of Mapped Repositories to ValidationSet's validation repositories list;
 			// although - given the class hierarchy - this should be theoretically possible in reality
 			// it isn't as the code in MappedRepositoryImpl expects its container to be a "Contribution"
@@ -182,13 +224,16 @@ public class ValidationSetItemProvider extends AggregatorItemProviderAdapter
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @generated
+	 * @generated NOT
 	 */
 	@Override
 	protected EStructuralFeature getChildFeature(Object object, Object child) {
-		// Check the type of the specified child object and return the proper feature to use for
-		// adding (see {@link AddCommand}) it as a child.
-
+		if (child instanceof EObject eObject) {
+			if (eObject.eContainer() == object) {
+				// Ensure we generally apply the change the same/current feature.
+				return eObject.eContainingFeature();
+			}
+		}
 		return super.getChildFeature(object, child);
 	}
 
@@ -206,6 +251,7 @@ public class ValidationSetItemProvider extends AggregatorItemProviderAdapter
 			super.getChildrenFeatures(object);
 			childrenFeatures.add(AggregatorPackage.Literals.VALIDATION_SET__CONTRIBUTIONS);
 			childrenFeatures.add(AggregatorPackage.Literals.VALIDATION_SET__VALIDATION_REPOSITORIES);
+			childrenFeatures.add(AggregatorPackage.Literals.VALIDATION_SET__EXCLUSION_REPOSITORIES);
 		}
 		return childrenFeatures;
 	}
@@ -356,6 +402,7 @@ public class ValidationSetItemProvider extends AggregatorItemProviderAdapter
 				return;
 			case AggregatorPackage.VALIDATION_SET__CONTRIBUTIONS:
 			case AggregatorPackage.VALIDATION_SET__VALIDATION_REPOSITORIES:
+			case AggregatorPackage.VALIDATION_SET__EXCLUSION_REPOSITORIES:
 				fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), true, false));
 				return;
 		}
