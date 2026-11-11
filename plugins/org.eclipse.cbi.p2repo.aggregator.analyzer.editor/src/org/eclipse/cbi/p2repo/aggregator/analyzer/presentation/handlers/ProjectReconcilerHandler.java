@@ -379,6 +379,9 @@ public class ProjectReconcilerHandler extends BaseHandler {
 						"http://download.eclipse.org", "http://archive.eclipse.org" }) {
 					registry.put(createURI(host, path), projectURI);
 				}
+
+				registry.put(URI.createURI("https://download.eclipse.org/oomph/simrel-extras/"),
+						URI.createURI("ignore:/"));
 			}
 
 			var projects = getContent(PROJECTS);
