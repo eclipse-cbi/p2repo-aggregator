@@ -50,6 +50,9 @@ import org.eclipse.core.runtime.Status;
  *
  */
 public class MavenRepositoryHelper {
+	private static String MAVEN_BASE_URL = System.getProperty("org.eclipse.cbi.p2repo.aggregator.engine.maven.mirror",
+			"https://repo.maven.apache.org/maven2/");
+
 	private String[][] mappingRules;
 
 	private InstallableUnitMapping top;
@@ -184,8 +187,8 @@ public class MavenRepositoryHelper {
 					return;
 				}
 
-				var uri = URI.create("https://repo.maven.apache.org/maven2/" + groupId.replace('.', '/') + "/"
-						+ artifactId + "/maven-metadata.xml");
+				var uri = URI
+						.create(MAVEN_BASE_URL + groupId.replace('.', '/') + "/" + artifactId + "/maven-metadata.xml");
 				LogUtils.info("Checking available versions: " + uri);
 				var requestBuilder = HttpRequest.newBuilder(uri).GET();
 
